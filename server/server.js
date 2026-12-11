@@ -41,7 +41,7 @@ app.listen(PORT, () => {
   console.log('====================================================');
   console.log(`🚀 SERVIDOR DE VENTAS DIGITALES — DISEÑO J. J.`);
   console.log(`🌐 Sitio Web: http://localhost:${PORT}`);
-  console.log(`🛒 Tienda Digital: http://localhost:${PORT}/tienda.html`);
+  console.log(`🛒 Catálogo principal: http://localhost:${PORT}/`);
   console.log(`🔒 Panel Admin: http://localhost:${PORT}/admin/index.html`);
   console.log('====================================================');
 });
