@@ -617,7 +617,37 @@ const CONFIG = {
     { id:'p08', codigo:'Nº 08', nombre:'PACK 360° JUGADORES', imagen:'p_jugadores', enfoque:'centro',
       descripcion:'Diseños de jugadores y referentes deportivos, listos para grabar en 360° con gran definición.',
       unidades:'12 diseños', precio:45000,
-      caracteristicas:['Jugadores y estrellas del fútbol mundial','Diseños de Messi, Vinícius, Mbappé y más','Grabado 360° de alta definición'] }
+      caracteristicas:['Jugadores y estrellas del fútbol mundial','Diseños de Messi, Vinícius, Mbappé y más','Grabado 360° de alta definición'] },
+
+    { id:'p09', codigo:'Nº 09', nombre:'PACK RALLY 360° · 02', imagen:'g_rally2', enfoque:'centro',
+      descripcion:'Diseños de rally y automovilismo preparados para grabado 360° con alto nivel de detalle.',
+      unidades:'12 diseños', precio:45000,
+      caracteristicas:['Vehículos y escenas de rally','Diseños deportivos en alta resolución','Grabado 360° de alta definición'] },
+
+    { id:'p10', codigo:'Nº 10', nombre:'PACK MÚSICA 02', imagen:'g_musica2', enfoque:'centro',
+      descripcion:'Colección musical con instrumentos, artistas y frases listas para personalizar vasos térmicos.',
+      unidades:'12 diseños', precio:45000,
+      caracteristicas:['Instrumentos y motivos musicales','Frases y diseños para fanáticos de la música','Archivos listos para grabar'] },
+
+    { id:'p11', codigo:'Nº 11', nombre:'PACK ANIME 360°', imagen:'g_anime', enfoque:'centro',
+      descripcion:'Personajes y escenas de anime en diseños de alto contraste, ideales para grabado 360°.',
+      unidades:'12 diseños', precio:45000,
+      caracteristicas:['Personajes y escenas de anime','Ilustraciones en alta resolución','Grabado 360° de alto detalle'] },
+
+    { id:'p12', codigo:'Nº 12', nombre:'RALLY NACIONAL 1', imagen:'g_rally1', enfoque:'centro',
+      descripcion:'Diseños inspirados en el rally nacional, con vehículos y escenas para los fanáticos del automovilismo.',
+      unidades:'12 diseños', precio:45000,
+      caracteristicas:['Rally nacional y vehículos de competición','Diseños deportivos reconocibles','Archivos listos para grabar'] },
+
+    { id:'p13', codigo:'Nº 13', nombre:'PACK PESCA', imagen:'g_pesca', enfoque:'centro',
+      descripcion:'Diseños de pesca, naturaleza y aventura para personalizar vasos y productos de uso outdoor.',
+      unidades:'8 diseños', precio:45000,
+      caracteristicas:['Pesca y naturaleza','Motivos para aventureros y pescadores','Diseños de trazo limpio'] },
+
+    { id:'p14', codigo:'Nº 14', nombre:'PACK MÚSICA', imagen:'g_musica', enfoque:'centro',
+      descripcion:'Diseños musicales variados con instrumentos, artistas y composiciones listas para grabar.',
+      unidades:'12 diseños', precio:45000,
+      caracteristicas:['Variedad de estilos musicales','Diseños para vasos y regalos personalizados','Archivos listos para grabar'] }
   ],
 
   // Galería (solo vista previa). Podés agregar o quitar filas.
@@ -804,7 +834,7 @@ const JJPDF = (function(){
       d.line(M,y+RH,M+CW,y+RH,LINE,.6);
       const ti=thumbIdx[l.id];
       if(ti!==undefined){ d.image(ti,M+10,y+9,44,44); d.strokeRect(M+10,y+9,44,44,LINE,.8); }
-      d.text(fit(l.codigo+' — '+l.nombre,225,10.5,true),M+66,y+20,{size:10.5,bold:true,color:NAVY});
+      d.text(fit(l.nombre,225,10.5,true),M+66,y+20,{size:10.5,bold:true,color:NAVY});
       const dl=wrap(l.unidades+' · '+l.descripcion,200,7.6,false).slice(0,3);
       dl.forEach((t,k)=>d.text(t,M+66,y+32+k*9.5,{size:7.6,color:MUTED}));
       d.text(String(l.qty),M+318,y+35,{size:12,bold:true,color:INK,align:'center'});
@@ -871,7 +901,8 @@ const store={
   get(){try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}},
   set(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
 };
-const packs=CONFIG.packs, byId=Object.fromEntries(packs.map(p=>[p.id,p]));
+const PACK_ORDER=['p02','p03','p01','p06','p13','p05','p08','p12','p09','p04','p07','p11','p14','p10'];
+const packs=[...CONFIG.packs].sort((a,b)=>PACK_ORDER.indexOf(a.id)-PACK_ORDER.indexOf(b.id)), byId=Object.fromEntries(packs.map(p=>[p.id,p]));
 const state={sel:{},name:'',phone:'',notes:''};
 const MAXQ=999;
 let last=null; // último pedido generado {order, blob, file, url, msg}
@@ -906,11 +937,10 @@ function renderStatic(){
   $('#grid').innerHTML=packs.map(p=>`
   <article class="card" id="${p.id}" data-id="${p.id}">
     <div class="card__media">
-      <button class="card__zoom" type="button" data-action="zoom" data-id="${p.id}" aria-label="Ampliar imagen de ${esc(p.codigo)} ${esc(p.nombre)}">
-        <img src="${imgSrc(p.imagen)}" alt="Vista previa del ${esc(p.codigo)} ${esc(p.nombre)}" loading="lazy" decoding="async" style="object-position:${focusCss(p.enfoque)}">
+      <button class="card__zoom" type="button" data-action="zoom" data-id="${p.id}" aria-label="Ampliar imagen de ${esc(p.nombre)}">
+        <img src="${imgSrc(p.imagen)}" alt="Vista previa del ${esc(p.nombre)}" loading="lazy" decoding="async" style="object-position:${focusCss(p.enfoque)}">
         <span class="zoomhint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>Ampliar</span>
       </button>
-      <span class="tag">${esc(p.codigo)}</span>
       <span class="tick" aria-hidden="true">✓</span>
     </div>
     <div class="card__body">
@@ -961,11 +991,11 @@ function lineHTML(id){
   const p=byId[id],q=state.sel[id];
   return `<li class="line" data-id="${id}">
     <img class="line__img" src="${imgSrc(p.imagen)}" alt="" style="object-position:${focusCss(p.enfoque)}">
-    <div class="line__main"><b>${esc(p.codigo)} — ${esc(p.nombre)}</b><span>${esc(p.unidades)}</span></div>
+    <div class="line__main"><b>${esc(p.nombre)}</b><span>${esc(p.unidades)}</span></div>
     <div class="line__unit"><small>Precio unit.</small><span>${money(p.precio)}</span></div>
     <div class="line__qty"><small>Cantidad</small>${stepper(id,q).replace('data-qty="'+id+'"','data-lqty="'+id+'"')}</div>
     <div class="line__sub"><small>Subtotal</small><b data-lsub="${id}">${money(p.precio*q)}</b></div>
-    <button class="line__rm" type="button" data-action="remove" data-id="${id}" aria-label="Quitar ${esc(p.codigo)} ${esc(p.nombre)}">×</button>
+    <button class="line__rm" type="button" data-action="remove" data-id="${id}" aria-label="Quitar ${esc(p.nombre)}">×</button>
   </li>`;
 }
 function renderLines(){
@@ -991,8 +1021,8 @@ function setQty(id,q){
   state.sel[id]=q; sync();
 }
 function toggle(id){
-  if(state.sel[id]){delete state.sel[id];toast('Quitaste '+byId[id].codigo+' del pedido');}
-  else{state.sel[id]=1;toast('✓ '+byId[id].codigo+' agregado a tu pedido');}
+  if(state.sel[id]){delete state.sel[id];toast('Quitaste '+byId[id].nombre+' del pedido');}
+  else{state.sel[id]=1;toast('✓ '+byId[id].nombre+' agregado a tu pedido');}
   sync();
 }
 function goOrder(){$('#pedido').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
@@ -1023,7 +1053,7 @@ function buildOrder(){
   const di=dateInfo(), rnd=Math.random().toString(36).slice(2,6).toUpperCase(), t=totals();
   return {number:'JJ-'+di.ymd+'-'+rnd,dateStr:di.dateStr,pdfDate:di.pdfDate,
     name:state.name.trim(),phone:state.phone.trim(),notes:state.notes.trim(),total:t.total,units:t.units,
-    lines:ids().map(id=>({id,codigo:byId[id].codigo,nombre:byId[id].nombre,unidades:byId[id].unidades,descripcion:byId[id].descripcion,precio:byId[id].precio,qty:state.sel[id]}))};
+    lines:ids().map(id=>({id,nombre:byId[id].nombre,unidades:byId[id].unidades,descripcion:byId[id].descripcion,precio:byId[id].precio,qty:state.sel[id]}))};
 }
 function buildMessage(o){
   const L=[];
@@ -1035,7 +1065,7 @@ function buildMessage(o){
   L.push('📱 WhatsApp: '+o.phone);
   L.push('');
   L.push('*Packs solicitados:*');
-  o.lines.forEach((l,i)=>L.push((i+1)+') '+l.codigo+' — '+l.nombre+'  ×'+l.qty+'  →  '+money(l.precio*l.qty)+'  ('+money(l.precio)+' c/u)'));
+  o.lines.forEach((l,i)=>L.push((i+1)+') '+l.nombre+'  ×'+l.qty+'  →  '+money(l.precio*l.qty)+'  ('+money(l.precio)+' c/u)'));
   L.push('');
   L.push('*TOTAL: '+money(o.total)+'*');
   if(o.notes){L.push('');L.push('📝 Observaciones: '+o.notes);}
@@ -1129,7 +1159,7 @@ document.addEventListener('click',e=>{
     case 'remove':delete state.sel[id];sync();toast('Pack quitado del pedido');break;
     case 'zoom':{
       const p=byId[id];
-      showLb(imgSrc(p.imagen),p.codigo+' — '+p.nombre,
+      showLb(imgSrc(p.imagen),p.nombre,
         `<button class="btn btn--yellow" type="button" data-action="lbPick" data-id="${id}">${state.sel[id]?'✓ Ya seleccionado':'Seleccionar este pack'}</button>`);
       break;}
     case 'lbPick':if(!state.sel[id])toggle(id);$('#dlgLb').close();break;
