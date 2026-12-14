@@ -1990,8 +1990,8 @@
         <article class="card" id="p05" data-id="p05">
           <div class="card__media">
             <button class="card__zoom" type="button" data-action="zoom" data-id="p05"
-              aria-label="Ampliar imagen de PACK CLUBES PARAGUAYOS">
-              <img src="assets/catalogo/imagen-08.webp" alt="Vista previa del PACK CLUBES PARAGUAYOS"
+              aria-label="Ampliar imagen de PACK 2 CLUBES PARAGUAYOS">
+              <img src="assets/catalogo/imagen-08.webp" alt="Vista previa del PACK 2 CLUBES PARAGUAYOS"
                 loading="lazy" decoding="async" style="object-position:50% 50%">
               <span class="zoomhint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"
                   stroke-linecap="round" aria-hidden="true">
@@ -2002,7 +2002,7 @@
             <span class="tick" aria-hidden="true">✓</span>
           </div>
           <div class="card__body">
-            <h3>PACK CLUBES PARAGUAYOS</h3>
+            <h3>PACK 2 CLUBES PARAGUAYOS</h3>
             <p class="desc">Escudos y diseños de los principales clubes de fútbol paraguayo: Olimpia, Cerro Porteño,
               Libertad, Guaraní, Rubio Ñu, Nacional y Luqueño.</p>
             <div class="chips"><span class="chip chip--y">10 diseños</span><span class="chip">Grabado láser</span></div>
@@ -2271,7 +2271,7 @@
         },
 
         {
-          id: 'p05', nombre: 'PACK CLUBES PARAGUAYOS', imagen: 'p_club', enfoque: 'centro',
+          id: 'p05', nombre: 'PACK 2 CLUBES PARAGUAYOS', imagen: 'p_club', enfoque: 'centro',
           descripcion: 'Escudos y diseños de los principales clubes de fútbol paraguayo: Olimpia, Cerro Porteño, Libertad, Guaraní, Rubio Ñu, Nacional y Luqueño.',
           unidades: '10 diseños', precio: 45000,
           caracteristicas: ['Los clubes que más se piden', 'Diseños de alta rotación', 'Parámetros y configuraciones incluidos']
@@ -2306,6 +2306,13 @@
         },
 
         {
+          id: 'p15', nombre: 'PACK RALLY 360°', imagen: 'g_rally', enfoque: 'centro',
+          descripcion: 'Diseños del Rally del Paraguay 2026 con autos de competición, paisajes y motivos oficiales del rally nacional.',
+          unidades: '5 diseños', precio: 45000,
+          caracteristicas: ['Vehículos y escenas del Rally del Paraguay', 'Diseños deportivos en alta resolución', 'Grabado 360° de alta definición']
+        },
+
+        {
           id: 'p10', nombre: 'PACK MÚSICA 02', imagen: 'g_musica2', enfoque: 'centro',
           descripcion: 'Colección musical con guitarras, instrumentos, canciones, frases románticas y diseños para fanáticos de la música.',
           unidades: '13 diseños', precio: 45000,
@@ -2334,10 +2341,24 @@
         },
 
         {
+          id: 'p16', nombre: 'PACK CLUBES PARAGUAYOS', imagen: 'g_clubes1', enfoque: 'centro',
+          descripcion: 'Diseños de fútbol paraguayo con escudos, camisetas y escenas de Cerro Porteño, Olimpia y la Albirroja.',
+          unidades: '12 diseños', precio: 45000,
+          caracteristicas: ['Clubes y fútbol paraguayo', 'Escudos y escenas deportivas', 'Grabado 360° de alta definición']
+        },
+
+        {
           id: 'p14', nombre: 'PACK MÚSICA', imagen: 'g_musica', enfoque: 'centro',
           descripcion: 'Diseños musicales con guitarras, micrófonos, canciones, artistas, frases de amor y composiciones para fanáticos de la música.',
           unidades: '12 diseños', precio: 45000,
           caracteristicas: ['Variedad de estilos musicales', 'Diseños para vasos y regalos personalizados', 'Archivos listos para grabar']
+        },
+
+        {
+          id: 'p17', nombre: 'PACK 5 CLUBES PARAGUAYOS', imagen: 'g_clubes5', enfoque: 'centro',
+          descripcion: 'Diseños de clubes paraguayos con escudos, trofeos, banderas y escenas de fútbol para grabado 360°.',
+          unidades: '12 diseños', precio: 45000,
+          caracteristicas: ['Clubes y fútbol paraguayo', 'Escudos, trofeos y banderas', 'Grabado 360° de alta definición']
         }
       ],
 
@@ -2592,7 +2613,7 @@
         get() { try { return JSON.parse(localStorage.getItem(KEY) || 'null') } catch (e) { return null } },
         set(v) { try { localStorage.setItem(KEY, JSON.stringify(v)) } catch (e) { } }
       };
-      const PACK_ORDER = ['p02', 'p03', 'p01', 'p06', 'p13', 'p05', 'p08', 'p12', 'p09', 'p04', 'p07', 'p11', 'p14', 'p10'];
+      const PACK_ORDER = ['p02', 'p03', 'p01', 'p06', 'p13', 'p16', 'p05', 'p17', 'p08', 'p15', 'p09', 'p12', 'p04', 'p07', 'p11', 'p14', 'p10'];
       const packs = [...CONFIG.packs].sort((a, b) => PACK_ORDER.indexOf(a.id) - PACK_ORDER.indexOf(b.id)), byId = Object.fromEntries(packs.map(p => [p.id, p]));
       const state = { sel: {}, name: '', phone: '', notes: '' };
       const MAXQ = 999;
@@ -2923,11 +2944,14 @@
       "p_fin_de_ano": "assets/catalogo/pack-fin-de-ano.png",
       "p_jugadores": "assets/catalogo/pack-jugadores.png",
       "g_rally2": "assets/catalogo/imagen-10.webp",
+      "g_rally": "assets/catalogo/pack-rally.webp",
       "g_musica2": "assets/catalogo/imagen-11.webp",
       "g_musica": "assets/catalogo/imagen-15.webp",
       "g_rally1": "assets/catalogo/imagen-13.webp",
       "g_anime": "assets/catalogo/imagen-12.webp",
-      "g_pesca": "assets/catalogo/imagen-14.webp"
+      "g_pesca": "assets/catalogo/imagen-14.webp",
+      "g_clubes1": "assets/catalogo/pack-clubes-1.webp",
+      "g_clubes5": "assets/catalogo/pack-clubes-5.webp"
     };
   </script>
 
