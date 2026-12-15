@@ -49,7 +49,8 @@
 
     html {
       scroll-behavior: smooth;
-      -webkit-text-size-adjust: 100%
+      -webkit-text-size-adjust: 100%;
+      overflow-x: hidden
     }
 
     body {
@@ -59,7 +60,8 @@
       background: var(--paper);
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
-      padding-bottom: env(safe-area-inset-bottom)
+      padding-bottom: env(safe-area-inset-bottom);
+      overflow-x: hidden
     }
 
     body.lock {
@@ -107,6 +109,25 @@
       border-radius: 8px
     }
 
+    .skip-link {
+      position: fixed;
+      left: 14px;
+      top: 10px;
+      z-index: 300;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--yellow);
+      color: var(--navy);
+      font-weight: 800;
+      text-decoration: none;
+      transform: translateY(-160%);
+      transition: transform .2s;
+    }
+
+    .skip-link:focus {
+      transform: none;
+    }
+
     .wrap {
       width: min(1180px, 100% - 32px);
       margin-inline: auto
@@ -138,6 +159,7 @@
     }
 
     .top__in {
+      position: relative;
       display: flex;
       align-items: center;
       gap: 14px;
@@ -178,6 +200,23 @@
       display: none;
       margin-left: auto;
       gap: 4px
+    }
+
+    .menu-toggle {
+      display: inline-grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      margin-left: auto;
+      border: 1px solid rgba(255, 255, 255, .22);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, .08);
+      color: #fff;
+    }
+
+    .menu-toggle svg {
+      width: 21px;
+      height: 21px;
     }
 
     .nav a {
@@ -245,6 +284,10 @@
     }
 
     @media(min-width:860px) {
+      .menu-toggle {
+        display: none
+      }
+
       .nav {
         display: flex
       }
@@ -266,6 +309,37 @@
       .brand small {
         font-size: .54rem;
         letter-spacing: .12em
+      }
+    }
+
+    @media(max-width:859px) {
+      .cartbtn {
+        margin-left: 0
+      }
+
+      .nav.is-open {
+        position: absolute;
+        z-index: 5;
+        left: 0;
+        right: 0;
+        top: calc(100% + 8px);
+        display: grid;
+        gap: 4px;
+        padding: 8px;
+        border: 1px solid rgba(255, 255, 255, .12);
+        border-radius: 16px;
+        background: rgba(5, 11, 46, .98);
+        box-shadow: 0 18px 36px -14px rgba(0, 0, 0, .7);
+      }
+
+      .nav.is-open a {
+        padding: 13px 14px;
+        border-radius: 11px;
+      }
+
+      .nav.is-open a:hover,
+      .nav.is-open a:focus-visible {
+        background: rgba(255, 255, 255, .1);
       }
     }
 
@@ -679,7 +753,7 @@
       grid-template-columns: 1fr
     }
 
-    @media(min-width:640px) {
+    @media(min-width:600px) {
       .grid {
         grid-template-columns: repeat(2, 1fr)
       }
@@ -805,7 +879,7 @@
     }
 
     .card h3 {
-      font-size: 1.45rem;
+      font-size: clamp(1.08rem, 1.8vw, 1.38rem);
       font-weight: 900;
       text-transform: uppercase;
       color: var(--navy)
@@ -813,7 +887,8 @@
 
     .card .desc {
       color: var(--muted);
-      font-size: .93rem
+      font-size: .93rem;
+      line-height: 1.55
     }
 
     .chips {
@@ -901,54 +976,6 @@
       top: -3px
     }
 
-    .step {
-      display: inline-flex;
-      align-items: center;
-      background: #fff;
-      border-radius: 12px;
-      box-shadow: inset 0 0 0 1.5px var(--line)
-    }
-
-    .step button {
-      width: 36px;
-      height: 38px;
-      border: 0;
-      background: none;
-      font-size: 1.3rem;
-      font-weight: 700;
-      color: var(--blue);
-      border-radius: 12px;
-      line-height: 1
-    }
-
-    .step button:hover {
-      background: #eef3ff
-    }
-
-    .step button:disabled {
-      opacity: .3;
-      cursor: not-allowed
-    }
-
-    .step input {
-      width: 44px;
-      height: 38px;
-      border: 0;
-      background: none;
-      text-align: center;
-      font-weight: 800;
-      font-size: 1rem;
-      -moz-appearance: textfield;
-      appearance: textfield;
-      padding: 0
-    }
-
-    .step input::-webkit-outer-spin-button,
-    .step input::-webkit-inner-spin-button {
-      -webkit-appearance: none;
-      margin: 0
-    }
-
     .selbtn {
       width: 100%;
       border: 0;
@@ -1019,38 +1046,71 @@
       color: #b9c7ff
     }
 
-    .rail {
-      display: flex;
-      gap: 16px;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      padding: 6px 16px 22px;
+    .gallery-carousel {
+      position: relative;
+      overflow: hidden;
       margin-inline: -16px;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: thin;
-      scrollbar-color: var(--yellow) transparent
+      padding: 6px 28px 0
     }
 
-    .rail::-webkit-scrollbar {
-      height: 8px
+    .rail {
+      overflow: hidden;
+      padding: 0 0 16px;
+      margin: 0;
+      cursor: grab;
+      touch-action: pan-y;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent
     }
 
-    .rail::-webkit-scrollbar-thumb {
-      background: var(--yellow);
-      border-radius: 9px
+    .rail.is-dragging {
+      cursor: grabbing
+    }
+
+    .gallery-track {
+      display: flex;
+      gap: 20px;
+      will-change: transform;
+      transition: transform 3s cubic-bezier(.22, .61, .36, 1)
+    }
+
+    .gallery-fade {
+      position: absolute;
+      z-index: 2;
+      top: 0;
+      bottom: 16px;
+      width: clamp(38px, 9vw, 116px);
+      pointer-events: none
+    }
+
+    .gallery-fade--left {
+      left: 0;
+      background: linear-gradient(90deg, #050b2e 8%, rgba(5, 11, 46, .88) 42%, transparent)
+    }
+
+    .gallery-fade--right {
+      right: 0;
+      background: linear-gradient(270deg, #081552 8%, rgba(8, 21, 82, .88) 42%, transparent)
     }
 
     .gcard {
-      flex: 0 0 clamp(190px, 58vw, 250px);
-      scroll-snap-align: start;
+      flex: 0 0 calc((100% - 40px) / 3);
       border: 0;
       padding: 0;
-      text-align: left;
-      background: #0c1a5e;
+      background: transparent;
       border-radius: 18px;
       overflow: hidden;
-      box-shadow: 0 14px 30px -12px rgba(0, 0, 0, .6), inset 0 0 0 1px rgba(255, 255, 255, .1);
-      transition: transform .25s
+      box-shadow: 0 14px 30px -12px rgba(0, 0, 0, .6);
+      transition: transform .25s;
+      touch-action: manipulation
+    }
+
+    .gcard.is-main {
+      position: relative;
+      z-index: 1;
+      transform: scale(1.035);
+      box-shadow: 0 18px 34px -10px rgba(0, 0, 0, .72), 0 0 0 2px rgba(255, 196, 0, .72)
     }
 
     .gcard:hover {
@@ -1058,18 +1118,38 @@
     }
 
     .gcard img {
+      display: block;
       width: 100%;
       aspect-ratio: 3/4;
       object-fit: cover;
-      object-position: top
+      object-position: top;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-user-drag: none
     }
 
-    .gcard span {
-      display: block;
-      padding: 12px 14px;
-      font-weight: 700;
-      font-size: .85rem;
-      color: #fff
+    .gallery-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      min-height: 16px;
+      margin-top: 2px
+    }
+
+    .gallery-dot {
+      width: 9px;
+      height: 9px;
+      padding: 0;
+      border: 0;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .42);
+      transition: width .25s, background .25s, transform .25s
+    }
+
+    .gallery-dot.is-active {
+      width: 25px;
+      background: var(--yellow)
     }
 
     .gcta {
@@ -1080,6 +1160,34 @@
       align-items: center;
       color: #cdd7ff;
       font-weight: 500
+    }
+
+    @media(max-width:899px) {
+      .gallery-track {
+        gap: 16px
+      }
+
+      .gcard {
+        flex-basis: calc((100% - 16px) / 2)
+      }
+    }
+
+    @media(max-width:599px) {
+      .gallery-carousel {
+        padding-inline: 20px
+      }
+
+      .gallery-track {
+        gap: 12px
+      }
+
+      .gcard {
+        flex-basis: 100%
+      }
+
+      .gcard img {
+        aspect-ratio: 4/5
+      }
     }
 
     /* ---------- Mi pedido ---------- */
@@ -1106,6 +1214,72 @@
       border-radius: var(--r);
       box-shadow: var(--shadow);
       padding: 22px
+    }
+
+    .catalog-tools {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 22px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, .72);
+    }
+
+    .catalog-search {
+      position: relative;
+      flex: 1 1 260px;
+    }
+
+    .catalog-search svg {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      width: 18px;
+      height: 18px;
+      color: var(--muted);
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+
+    .catalog-search input {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 14px 10px 40px;
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+      font-size: 16px;
+    }
+
+    .catalog-search input:focus {
+      outline: 0;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 4px rgba(30, 91, 255, .12);
+    }
+
+    .catalog-count {
+      color: var(--muted);
+      font-size: .84rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .card[hidden] {
+      display: none;
+    }
+
+    .empty-grid {
+      margin: 18px 0 0;
+      padding: 24px;
+      border: 1px dashed var(--line);
+      border-radius: 16px;
+      color: var(--muted);
+      background: #fff;
+      text-align: center;
     }
 
     .panel h3 {
@@ -1145,7 +1319,7 @@
       gap: 8px 14px;
       align-items: center;
       grid-template-columns: 64px 1fr auto;
-      grid-template-areas: "img main rm" "img unit unit" "qty qty sub";
+      grid-template-areas: "img main rm" "img sub sub";
       padding: 12px;
       border: 1.5px solid var(--line);
       border-radius: 16px;
@@ -1187,14 +1361,6 @@
       color: var(--muted)
     }
 
-    .line__unit {
-      grid-area: unit
-    }
-
-    .line__qty {
-      grid-area: qty
-    }
-
     .line__sub {
       grid-area: sub;
       text-align: right
@@ -1207,11 +1373,6 @@
       letter-spacing: .12em;
       color: var(--muted);
       text-transform: uppercase
-    }
-
-    .line__unit span {
-      font-weight: 700;
-      font-variant-numeric: tabular-nums
     }
 
     .line__sub b {
@@ -1523,6 +1684,319 @@
       border-radius: 13px
     }
 
+    /* ---------- Asistente Diseño JJ ---------- */
+    #chat-launcher {
+      position: fixed;
+      right: 20px;
+      bottom: calc(20px + env(safe-area-inset-bottom));
+      z-index: 150;
+      width: 58px;
+      height: 58px;
+      display: grid;
+      place-items: center;
+      border: 0;
+      border-radius: 50%;
+      background: var(--blue);
+      color: #fff;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(4, 16, 65, .35), inset 0 0 0 2px rgba(255, 255, 255, .18);
+      transition: transform .2s, background .2s
+    }
+
+    #chat-launcher:hover {
+      transform: translateY(-3px) scale(1.04);
+      background: var(--blue-2)
+    }
+
+    #chat-launcher:focus-visible,
+    #chat-header-actions button:focus-visible,
+    #chat-suggested button:focus-visible,
+    #chat-form button:focus-visible {
+      outline: 3px solid var(--yellow);
+      outline-offset: 3px
+    }
+
+    #chat-panel {
+      position: fixed;
+      right: 20px;
+      bottom: calc(92px + env(safe-area-inset-bottom));
+      z-index: 149;
+      width: min(390px, calc(100vw - 28px));
+      height: min(620px, calc(100dvh - 116px));
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid rgba(7, 18, 74, .14);
+      border-radius: 22px;
+      background: #fff;
+      color: var(--text);
+      box-shadow: 0 24px 70px -22px rgba(3, 8, 36, .62);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(14px) scale(.98);
+      transform-origin: bottom right;
+      transition: opacity .2s, transform .2s, visibility .2s
+    }
+
+    #chat-panel.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: none
+    }
+
+    #chat-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 15px 16px;
+      background: var(--navy);
+      color: #fff
+    }
+
+    #chat-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0
+    }
+
+    #chat-brand > span:last-child {
+      display: grid;
+      gap: 2px;
+      min-width: 0
+    }
+
+    #chat-brand b {
+      font: 800 .92rem var(--display);
+      white-space: nowrap
+    }
+
+    #chat-brand small {
+      overflow: hidden;
+      color: #b9c7ff;
+      font-size: .68rem;
+      text-overflow: ellipsis;
+      white-space: nowrap
+    }
+
+    .chat-avatar {
+      display: grid;
+      flex: 0 0 38px;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border-radius: 12px;
+      background: var(--yellow);
+      color: var(--navy);
+      font: 900 .82rem var(--display)
+    }
+
+    #chat-header-actions {
+      display: flex;
+      gap: 4px
+    }
+
+    #chat-header-actions button {
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      border: 0;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, .1);
+      color: #fff;
+      cursor: pointer;
+      font-size: 1.1rem
+    }
+
+    #chat-header-actions button:hover {
+      background: rgba(255, 255, 255, .2)
+    }
+
+    #chat-messages {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 18px 15px 12px;
+      background: #f7f9ff
+    }
+
+    #chat-messages .msg {
+      max-width: 88%;
+      padding: 10px 12px;
+      border-radius: 14px;
+      font-size: .86rem;
+      line-height: 1.45;
+      white-space: pre-line
+    }
+
+    #chat-messages .msg.bot {
+      align-self: flex-start;
+      border: 1px solid #e2e8ff;
+      border-bottom-left-radius: 5px;
+      background: #fff;
+      color: var(--text)
+    }
+
+    #chat-messages .msg.user {
+      align-self: flex-end;
+      border-bottom-right-radius: 5px;
+      background: var(--blue);
+      color: #fff
+    }
+
+    #chat-messages .msg.typing {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      width: fit-content;
+      min-width: 48px;
+      padding-block: 13px
+    }
+
+    #chat-messages .typing i {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--blue);
+      animation: chatTyping 1s ease-in-out infinite
+    }
+
+    #chat-messages .typing i:nth-child(2) {
+      animation-delay: .14s
+    }
+
+    #chat-messages .typing i:nth-child(3) {
+      animation-delay: .28s
+    }
+
+    @keyframes chatTyping {
+      0%, 60%, 100% { opacity: .3; transform: translateY(0) }
+      30% { opacity: 1; transform: translateY(-3px) }
+    }
+
+    #chat-messages .msg a {
+      display: inline-block;
+      margin-top: 6px;
+      color: var(--blue);
+      font-weight: 800
+    }
+
+    #chat-suggested {
+      display: flex;
+      flex: 0 0 auto;
+      gap: 7px;
+      width: 100%;
+      min-width: 0;
+      max-width: 100%;
+      box-sizing: border-box;
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 10px 15px 6px;
+      scrollbar-width: none;
+      overscroll-behavior-x: contain;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-x;
+      scroll-behavior: smooth;
+      scroll-snap-type: x proximity;
+      -webkit-tap-highlight-color: transparent
+    }
+
+    #chat-suggested::-webkit-scrollbar {
+      display: none
+    }
+
+    #chat-suggested button {
+      flex: 0 0 auto;
+      padding: 7px 10px;
+      border: 1px solid #cdd8ff;
+      border-radius: 999px;
+      background: #fff;
+      color: var(--navy);
+      cursor: pointer;
+      font-size: .72rem;
+      font-weight: 700;
+      white-space: nowrap;
+      scroll-snap-align: start;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none
+    }
+
+    #chat-suggested button:hover {
+      border-color: var(--blue);
+      background: #f0f4ff
+    }
+
+    #chat-suggested button:disabled,
+    #chat-form button:disabled,
+    #chat-input:disabled {
+      cursor: wait;
+      opacity: .48
+    }
+
+    #chat-disclaimer {
+      margin: 0;
+      padding: 3px 15px 8px;
+      color: #7b86a9;
+      font-size: .68rem;
+      line-height: 1.35
+    }
+
+    #chat-form {
+      display: flex;
+      gap: 8px;
+      padding: 10px 12px 12px;
+      border-top: 1px solid #e4e9f8;
+      background: #fff
+    }
+
+    #chat-input {
+      min-width: 0;
+      flex: 1;
+      border: 1px solid #d8def1;
+      border-radius: 12px;
+      padding: 11px 12px;
+      color: var(--text);
+      font: inherit;
+      outline: 0
+    }
+
+    #chat-input:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(30, 91, 255, .14)
+    }
+
+    #chat-form button {
+      width: 42px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--yellow);
+      color: var(--navy);
+      cursor: pointer;
+      font-size: 1.2rem;
+      font-weight: 900
+    }
+
+    @media(max-width:599px) {
+      #chat-launcher {
+        right: 16px;
+        bottom: calc(18px + env(safe-area-inset-bottom));
+      }
+
+      #chat-panel {
+        right: 12px;
+        bottom: calc(86px + env(safe-area-inset-bottom));
+        width: calc(100vw - 24px);
+        height: min(620px, calc(100dvh - 104px));
+      }
+    }
+
     @media(min-width:900px) {
       .mbar {
         left: auto;
@@ -1766,6 +2240,72 @@
       box-shadow: 0 8px 20px -4px rgba(0, 0, 0, .5)
     }
 
+    @media(max-width:599px) {
+      .wrap {
+        width: min(100% - 24px, 1180px)
+      }
+
+      .hero {
+        padding: 40px 0 72px
+      }
+
+      .hero__cta .btn {
+        flex: 1 1 100%
+      }
+
+      .sec {
+        padding-top: 64px
+      }
+
+      .sec__head {
+        margin-bottom: 24px
+      }
+
+      .catalog-tools {
+        margin-top: 18px
+      }
+
+      .grid {
+        gap: 16px
+      }
+
+      .card__body {
+        padding: 18px 16px 18px
+      }
+
+      .card .desc {
+        font-size: .92rem
+      }
+
+      .price b {
+        font-size: 1.65rem
+      }
+
+      .panel,
+      .summary {
+        padding: 18px
+      }
+
+      .line {
+        grid-template-columns: 56px 1fr auto;
+        padding: 10px;
+      }
+
+      .line__img {
+        width: 56px;
+        height: 56px;
+      }
+
+      .mbar {
+        gap: 8px;
+        padding-left: 12px;
+      }
+
+      .mbar .btn {
+        padding-inline: 13px;
+      }
+    }
+
     @media(prefers-reduced-motion:reduce) {
 
       *,
@@ -1787,16 +2327,25 @@
 
 <body>
 
+  <a class="skip-link" href="#catalogo">Ir al catálogo</a>
+
   <header class="top">
     <div class="wrap top__in">
-      <a class="brand" href="https://catalogojj.netlify.app/#inicio" aria-label="DISEÑO JJ — inicio">
+      <a class="brand" href="#inicio" aria-label="DISEÑO JJ — inicio">
         <img id="brandLogo" alt="Logo DISEÑO JJ" width="46" height="46" src="assets/catalogo/imagen-01.webp">
         <span><b data-cfg="marca">DISEÑO JJ</b><small data-cfg="subtitulo">CATÁLOGO DE GRABADO LÁSER</small></span>
       </a>
-      <nav class="nav" aria-label="Secciones">
-        <a href="https://catalogojj.netlify.app/#catalogo">Packs</a>
-        <a href="https://catalogojj.netlify.app/#galeria">Galería</a>
-        <a href="https://catalogojj.netlify.app/#pedido">Mi pedido</a>
+      <button class="menu-toggle" type="button" data-action="menu" aria-controls="mainNav" aria-expanded="false"
+        aria-label="Abrir menú">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"
+          aria-hidden="true">
+          <path d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+      <nav class="nav" id="mainNav" aria-label="Secciones">
+        <a href="#catalogo">Packs</a>
+        <a href="#galeria">Galería</a>
+        <a href="#pedido">Mi pedido</a>
       </nav>
       <button class="cartbtn" type="button" data-action="gotoOrder" aria-label="Ir a Mi pedido">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"
@@ -1809,6 +2358,37 @@
       </button>
     </div>
   </header>
+  <div id="chat-widget">
+    <button id="chat-launcher" type="button" aria-label="Abrir asistente virtual" aria-controls="chat-panel"
+      aria-expanded="false">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+      </svg>
+    </button>
+    <section id="chat-panel" aria-label="Asistente virtual Diseño JJ" aria-live="polite">
+      <header id="chat-header">
+        <span id="chat-brand"><span class="chat-avatar">JJ</span><span><b>Asistente Diseño JJ</b><small>Consultas rápidas sobre nuestros packs</small></span></span>
+        <span id="chat-header-actions">
+          <button id="chat-new" type="button" aria-label="Nuevo chat" title="Nuevo chat">＋</button>
+          <button id="chat-close" type="button" aria-label="Cerrar asistente" title="Cerrar">✕</button>
+        </span>
+      </header>
+      <main id="chat-messages" aria-live="polite">
+        <div class="msg bot">¡Hola! Soy el asistente de Diseño JJ. Puedo ayudarte con packs, precios, temáticas y tu pedido.</div>
+      </main>
+      <div id="chat-suggested" aria-label="Preguntas sugeridas">
+        <button type="button">¿Cuánto cuesta un pack?</button>
+        <button type="button">¿Qué packs tienen anime?</button>
+        <button type="button">¿Cómo hago mi pedido?</button>
+      </div>
+      <p id="chat-disclaimer">Asistente informativo. Para confirmar disponibilidad, escribinos por WhatsApp.</p>
+      <form id="chat-form">
+        <input id="chat-input" type="text" autocomplete="off" placeholder="Escribí tu consulta…" aria-label="Escribí tu consulta">
+        <button type="submit" aria-label="Enviar mensaje">➤</button>
+      </form>
+    </section>
+  </div>
 
   <main id="inicio">
     <section class="hero">
@@ -1819,14 +2399,14 @@
           <h1><span class="l1">Catálogo de</span>Grabado <em>láser</em></h1>
           <p class="lead" data-cfg="frase">Personalizá tus productos con grabados únicos y de alta precisión.</p>
           <div class="hero__cta">
-            <a class="btn btn--yellow" href="https://catalogojj.netlify.app/#catalogo">
+            <a class="btn btn--yellow" href="#catalogo">
               Ver los packs
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"
                 stroke-linejoin="round" aria-hidden="true">
                 <path d="M5 12h14M13 6l6 6-6 6"></path>
               </svg>
             </a>
-            <a class="btn btn--ghost" href="https://catalogojj.netlify.app/#galeria">Ver galería</a>
+            <a class="btn btn--ghost" href="#galeria">Ver galería</a>
           </div>
           <ul class="perks">
             <li>Grabado 360°</li>
@@ -1860,6 +2440,18 @@
         <h2 id="h-cat">Elegí tu <em>pack</em></h2>
         <p class="sec__sub">Seleccioná uno o varios packs, ajustá las cantidades y mirá cómo se calcula tu total al
           instante.</p>
+        <div class="catalog-tools" role="search">
+          <label class="catalog-search" for="packSearch">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+              aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="m20 20-4-4"></path>
+            </svg>
+            <span class="sr">Buscar pack</span>
+            <input id="packSearch" type="search" placeholder="Buscar por nombre o temática…" autocomplete="off">
+          </label>
+          <span class="catalog-count" id="packCount" aria-live="polite">17 packs</span>
+        </div>
       </div>
       <div class="grid" id="grid">
         <article class="card" id="p01" data-id="p01">
@@ -1897,8 +2489,8 @@
           <div class="card__media">
             <button class="card__zoom" type="button" data-action="zoom" data-id="p02"
               aria-label="Ampliar imagen de PACK GRABADO 360 · Variado">
-              <img src="assets/catalogo/imagen-05.webp" alt="Vista previa del PACK GRABADO 360 · Variado"
-                loading="lazy" decoding="async" style="object-position:50% 50%">
+              <img src="assets/catalogo/imagen-05.webp" alt="Vista previa del PACK GRABADO 360 · Variado" loading="lazy"
+                decoding="async" style="object-position:50% 50%">
               <span class="zoomhint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"
                   stroke-linecap="round" aria-hidden="true">
                   <circle cx="11" cy="11" r="7"></circle>
@@ -1960,8 +2552,8 @@
           <div class="card__media">
             <button class="card__zoom" type="button" data-action="zoom" data-id="p04"
               aria-label="Ampliar imagen de PACK DE AUTOS Y MOTOS">
-              <img src="assets/catalogo/imagen-07.webp" alt="Vista previa del PACK DE AUTOS Y MOTOS"
-                loading="lazy" decoding="async" style="object-position:50% 50%">
+              <img src="assets/catalogo/imagen-07.webp" alt="Vista previa del PACK DE AUTOS Y MOTOS" loading="lazy"
+                decoding="async" style="object-position:50% 50%">
               <span class="zoomhint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"
                   stroke-linecap="round" aria-hidden="true">
                   <circle cx="11" cy="11" r="7"></circle>
@@ -1991,8 +2583,8 @@
           <div class="card__media">
             <button class="card__zoom" type="button" data-action="zoom" data-id="p05"
               aria-label="Ampliar imagen de PACK 2 CLUBES PARAGUAYOS">
-              <img src="assets/catalogo/imagen-08.webp" alt="Vista previa del PACK 2 CLUBES PARAGUAYOS"
-                loading="lazy" decoding="async" style="object-position:50% 50%">
+              <img src="assets/catalogo/imagen-08.webp" alt="Vista previa del PACK 2 CLUBES PARAGUAYOS" loading="lazy"
+                decoding="async" style="object-position:50% 50%">
               <span class="zoomhint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"
                   stroke-linecap="round" aria-hidden="true">
                   <circle cx="11" cy="11" r="7"></circle>
@@ -2050,6 +2642,7 @@
           </div>
         </article>
       </div>
+      <p class="empty-grid" id="packEmpty" hidden>No encontramos packs con esa búsqueda.</p>
     </section>
 
     <section class="dark" id="galeria" aria-labelledby="h-gal">
@@ -2059,20 +2652,46 @@
           <h2 id="h-gal">Más <em>grabados</em></h2>
           <p class="sec__sub">Una muestra de los diseños de nuestra colección. Tocá cualquiera para verlo en grande.</p>
         </div>
-        <div class="rail" id="rail" tabindex="0" aria-label="Galería de diseños, deslizá para ver más"><button
-            class="gcard" type="button" data-action="zoomG" data-i="0"><img src="assets/catalogo/imagen-10.webp"
-              alt="Pack Rally 360° · 02" loading="lazy" decoding="async"><span>Pack Rally 360° ·
-              02</span></button><button class="gcard" type="button" data-action="zoomG" data-i="1"><img
-              src="assets/catalogo/imagen-11.webp" alt="Pack Música 02" loading="lazy" decoding="async"><span>Pack
-              Música 02</span></button><button class="gcard" type="button" data-action="zoomG" data-i="2"><img
-              src="assets/catalogo/imagen-12.webp" alt="Pack Anime 360°" loading="lazy" decoding="async"><span>Pack
-              Anime 360°</span></button><button class="gcard" type="button" data-action="zoomG" data-i="3"><img
-              src="assets/catalogo/imagen-13.webp" alt="Rally Nacional 1" loading="lazy" decoding="async"><span>Rally
-              Nacional 1</span></button><button class="gcard" type="button" data-action="zoomG" data-i="4"><img
-              src="assets/catalogo/imagen-14.webp" alt="Pack Pesca" loading="lazy" decoding="async"><span>Pack
-              Pesca</span></button><button class="gcard" type="button" data-action="zoomG" data-i="5"><img
-              src="assets/catalogo/imagen-15.webp" alt="Pack Música" loading="lazy" decoding="async"><span>Pack
-              Música</span></button></div>
+        <div class="gallery-carousel">
+          <span class="gallery-fade gallery-fade--left" aria-hidden="true"></span>
+          <div class="rail" id="rail" tabindex="0" aria-label="Galería de diseños con desplazamiento automático">
+            <div class="gallery-track">
+              <button class="gcard" type="button" data-action="zoomG" data-i="0"><img
+                  src="assets/catalogo/galeria-anime-goku.jpeg" alt="Diseño anime Dragon Ball" loading="lazy"
+                  decoding="async"></button>
+              <button class="gcard" type="button" data-action="zoomG" data-i="1"><img
+                  src="assets/catalogo/galeria-olimpia-pareja.jpeg" alt="Grabado del Club Olimpia" loading="lazy"
+                  decoding="async"></button>
+              <button class="gcard" type="button" data-action="zoomG" data-i="2"><img
+                  src="assets/catalogo/galeria-olimpia-grande.jpeg" alt="Grabado Olimpia con personaje" loading="lazy"
+                  decoding="async"></button>
+              <button class="gcard" type="button" data-action="zoomG" data-i="3"><img
+                  src="assets/catalogo/galeria-olimpia-estante.jpeg" alt="Vaso grabado de Olimpia" loading="lazy"
+                  decoding="async"></button>
+              <button class="gcard" type="button" data-action="zoomG" data-i="4"><img
+                  src="assets/catalogo/galeria-cerro-porteno.jpeg" alt="Grabado Cerro Porteño" loading="lazy"
+                  decoding="async"></button>
+              <button class="gcard" type="button" data-action="zoomG" data-i="5"><img
+                  src="assets/catalogo/galeria-clubes-paraguayos.jpeg" alt="Grabados de clubes paraguayos"
+                  loading="lazy" decoding="async"></button>
+            </div>
+          </div>
+          <span class="gallery-fade gallery-fade--right" aria-hidden="true"></span>
+        </div>
+        <div class="gallery-dots" id="galleryDots" role="tablist" aria-label="Imágenes de la galería">
+          <button class="gallery-dot is-active" type="button" data-action="galleryDot" data-index="0" role="tab"
+            aria-label="Mostrar imagen 1" aria-selected="true"></button>
+          <button class="gallery-dot" type="button" data-action="galleryDot" data-index="1" role="tab"
+            aria-label="Mostrar imagen 2" aria-selected="false"></button>
+          <button class="gallery-dot" type="button" data-action="galleryDot" data-index="2" role="tab"
+            aria-label="Mostrar imagen 3" aria-selected="false"></button>
+          <button class="gallery-dot" type="button" data-action="galleryDot" data-index="3" role="tab"
+            aria-label="Mostrar imagen 4" aria-selected="false"></button>
+          <button class="gallery-dot" type="button" data-action="galleryDot" data-index="4" role="tab"
+            aria-label="Mostrar imagen 5" aria-selected="false"></button>
+          <button class="gallery-dot" type="button" data-action="galleryDot" data-index="5" role="tab"
+            aria-label="Mostrar imagen 6" aria-selected="false"></button>
+        </div>
         <div class="gcta"><span>¿Te interesa alguno de estos packs?</span><a class="btn btn--wa" id="waGallery"
             href="https://wa.link/qr61u7" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -2102,7 +2721,7 @@
                   <circle cx="10" cy="20.2" r="1.2"></circle>
                   <circle cx="17" cy="20.2" r="1.2"></circle>
                 </svg><b>Todavía no elegiste ningún pack</b>Volvé al catálogo y tocá “Seleccionar pack” en los que más
-                te gusten.<br><a class="btn btn--yellow" href="https://catalogojj.netlify.app/#catalogo">Ir al
+                te gusten.<br><a class="btn btn--yellow" href="#catalogo">Ir al
                   catálogo</a></li>
             </ul>
           </div>
@@ -2359,17 +2978,24 @@
           descripcion: 'Diseños de clubes paraguayos con escudos, trofeos, banderas y escenas de fútbol para grabado 360°.',
           unidades: '12 diseños', precio: 45000,
           caracteristicas: ['Clubes y fútbol paraguayo', 'Escudos, trofeos y banderas', 'Grabado 360° de alta definición']
+        },
+
+        {
+          id: 'p18', nombre: 'PACK 360° OLIMPIA CAMPEÓN', imagen: 'g_olimpia', enfoque: 'centro',
+          descripcion: 'Diseños del Club Olimpia campeón del Torneo Clausura 2026, con jugadores, trofeos y motivos de la celebración.',
+          unidades: '6 diseños', precio: 45000,
+          caracteristicas: ['Diseños del Olimpia campeón', 'Jugadores, trofeos y celebración', 'Grabado 360° de alta definición']
         }
       ],
 
       // Galería (solo vista previa). Podés agregar o quitar filas.
       galeria: [
-        { img: 'g_rally2', titulo: 'Pack Rally 360° · 02' },
-        { img: 'g_musica2', titulo: 'Pack Música 02' },
-        { img: 'g_anime', titulo: 'Pack Anime 360°' },
-        { img: 'g_rally1', titulo: 'Rally Nacional 1' },
-        { img: 'g_pesca', titulo: 'Pack Pesca' },
-        { img: 'g_musica', titulo: 'Pack Música' }
+        { img: 'trabajo_anime', titulo: 'Diseño anime Dragon Ball' },
+        { img: 'trabajo_olimpia_pareja', titulo: 'Grabado del Club Olimpia' },
+        { img: 'trabajo_olimpia_grande', titulo: 'Grabado Olimpia con personaje' },
+        { img: 'trabajo_olimpia_estante', titulo: 'Vaso grabado de Olimpia' },
+        { img: 'trabajo_cerro', titulo: 'Grabado Cerro Porteño' },
+        { img: 'trabajo_clubes', titulo: 'Grabados de clubes paraguayos' }
       ]
     };
   </script>
@@ -2613,10 +3239,9 @@
         get() { try { return JSON.parse(localStorage.getItem(KEY) || 'null') } catch (e) { return null } },
         set(v) { try { localStorage.setItem(KEY, JSON.stringify(v)) } catch (e) { } }
       };
-      const PACK_ORDER = ['p02', 'p03', 'p01', 'p06', 'p13', 'p16', 'p05', 'p17', 'p08', 'p15', 'p09', 'p12', 'p04', 'p07', 'p11', 'p14', 'p10'];
+      const PACK_ORDER = ['p02', 'p03', 'p01', 'p06', 'p13', 'p16', 'p05', 'p17', 'p18', 'p08', 'p15', 'p09', 'p12', 'p04', 'p07', 'p11', 'p14', 'p10'];
       const packs = [...CONFIG.packs].sort((a, b) => PACK_ORDER.indexOf(a.id) - PACK_ORDER.indexOf(b.id)), byId = Object.fromEntries(packs.map(p => [p.id, p]));
       const state = { sel: {}, name: '', phone: '', notes: '' };
-      const MAXQ = 999;
       let last = null; // último pedido generado {order, blob, file, url, msg}
 
       /* ---------- WhatsApp ---------- */
@@ -2632,7 +3257,279 @@
         const t = $('#toast'); t.textContent = msg; t.classList.toggle('err', !!isErr); t.classList.add('show');
         clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), isErr ? 3800 : 2400);
       }
-      const stepper = (id, q) => `<div class="step" data-id="${id}"><button type="button" data-action="dec" data-id="${id}" aria-label="Menos">−</button><input inputmode="numeric" pattern="[0-9]*" value="${q}" data-qty="${id}" aria-label="Cantidad"><button type="button" data-action="inc" data-id="${id}" aria-label="Más">+</button></div>`;
+
+      function setMenu(open) {
+        const nav = $('#mainNav'), btn = $('.menu-toggle');
+        if (!nav || !btn) return;
+        nav.classList.toggle('is-open', open);
+        btn.setAttribute('aria-expanded', String(open));
+        btn.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+      }
+
+      function chatText(value) {
+        return String(value || '').toLocaleLowerCase('es').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      }
+      function addChatMessage(text, role = 'bot', link) {
+        const box = $('#chat-messages');
+        if (!box) return;
+        const msg = document.createElement('div');
+        msg.className = 'msg ' + role;
+        msg.textContent = text;
+        if (link) {
+          const a = document.createElement('a');
+          a.href = link.href;
+          a.textContent = link.label;
+          if (/^https?:/.test(link.href)) { a.target = '_blank'; a.rel = 'noopener'; }
+          msg.appendChild(document.createElement('br'));
+          msg.appendChild(a);
+        }
+        box.appendChild(msg);
+        box.scrollTop = box.scrollHeight;
+      }
+      function chatAnswer(value) {
+        const q = chatText(value);
+        if (/precio|cuesta|costo|vale|cuanto/.test(q)) return { text: 'Cada pack del catálogo tiene un precio de Gs. 45.000.' };
+        if (/pedido|comprar|seleccionar|carrito/.test(q)) return { text: 'Elegí uno o varios packs, tocá “Seleccionar pack” y luego completá tus datos en Mi pedido.', link: { label: 'Ir a Mi pedido', href: '#pedido' } };
+        if (/whatsapp|contactar|vendedor|consulta/.test(q)) return { text: 'Podés escribirnos directamente para confirmar disponibilidad y resolver cualquier duda.', link: { label: 'Escribir por WhatsApp', href: CONFIG.whatsappLink } };
+        const matches = packs.filter(p => chatText([p.nombre, p.descripcion, ...p.caracteristicas].join(' ')).includes(q) || q.split(/\s+/).filter(Boolean).some(word => word.length > 3 && chatText([p.nombre, p.descripcion, ...p.caracteristicas].join(' ')).includes(word)));
+        if (matches.length) return { text: 'Encontré estos packs relacionados:\n' + matches.slice(0, 4).map(p => '• ' + p.nombre).join('\n'), link: { label: 'Ver los packs', href: '#catalogo' } };
+        if (/pack|diseno|tematica|catalogo/.test(q)) return { text: 'Tenemos ' + packs.length + ' packs con diseños de anime, fútbol, clubes paraguayos, rally, música, autos y más.', link: { label: 'Explorar catálogo', href: '#catalogo' } };
+        return { text: 'Puedo ayudarte con precios, packs, temáticas, pedidos o contacto por WhatsApp. ¿Qué querés consultar?' };
+      }
+      let chatReplyTimers = [], chatBusy = false;
+      function setChatBusy(busy) {
+        chatBusy = busy;
+        $$('#chat-suggested button').forEach(button => { button.disabled = busy; });
+        const input = $('#chat-input'), send = $('#chat-form button');
+        if (input) input.disabled = busy;
+        if (send) send.disabled = busy;
+      }
+      function clearChatReplies() {
+        chatReplyTimers.forEach(clearTimeout);
+        chatReplyTimers = [];
+        $$('#chat-messages .typing').forEach(indicator => indicator.remove());
+        setChatBusy(false);
+      }
+      function replyWithDelay(answer) {
+        const box = $('#chat-messages');
+        if (!box) return;
+        setChatBusy(true);
+        const indicator = document.createElement('div');
+        indicator.className = 'msg bot typing';
+        indicator.setAttribute('role', 'status');
+        indicator.setAttribute('aria-label', 'El asistente está escribiendo');
+        indicator.innerHTML = '<i></i><i></i><i></i>';
+        box.appendChild(indicator);
+        box.scrollTop = box.scrollHeight;
+        const timer = setTimeout(() => { indicator.remove(); addChatMessage(answer.text, 'bot', answer.link); chatReplyTimers = chatReplyTimers.filter(item => item !== timer); setChatBusy(false); }, 900);
+        chatReplyTimers.push(timer);
+      }
+      function setupTouchScroller(scroller) {
+        if (!scroller || scroller.dataset.touchReady) return;
+        scroller.dataset.touchReady = 'true';
+        let gesture = null, suppressClick = false;
+        const finish = e => {
+          if (!gesture || (e.pointerId != null && e.pointerId !== gesture.pointerId)) return;
+          const moved = gesture.moved, pointerId = gesture.pointerId;
+          gesture = null;
+          scroller.classList.remove('is-dragging');
+          if (moved) {
+            suppressClick = true;
+            setTimeout(() => { suppressClick = false; }, 450);
+          }
+          try { if (scroller.hasPointerCapture?.(pointerId)) scroller.releasePointerCapture(pointerId); } catch (err) { }
+        };
+        scroller.addEventListener('pointerdown', e => {
+          if (!e.isPrimary || (e.pointerType === 'mouse' && e.button !== 0)) return;
+          gesture = { pointerId: e.pointerId, startX: e.clientX, startScrollLeft: scroller.scrollLeft, moved: false };
+          scroller.classList.add('is-dragging');
+          scroller.setPointerCapture?.(e.pointerId);
+        });
+        scroller.addEventListener('pointermove', e => {
+          if (!gesture || e.pointerId !== gesture.pointerId) return;
+          const delta = e.clientX - gesture.startX;
+          if (Math.abs(delta) > 6) gesture.moved = true;
+          if (gesture.moved) scroller.scrollLeft = gesture.startScrollLeft - delta;
+        });
+        scroller.addEventListener('pointerup', finish);
+        scroller.addEventListener('pointercancel', finish);
+        scroller.addEventListener('click', e => {
+          if (!suppressClick) return;
+          e.preventDefault();
+          e.stopPropagation();
+          suppressClick = false;
+        }, true);
+      }
+      function initChat() {
+        const launcher = $('#chat-launcher'), panel = $('#chat-panel'), close = $('#chat-close'), fresh = $('#chat-new'), form = $('#chat-form'), input = $('#chat-input');
+        if (!launcher || !panel || !close || !fresh || !form || !input) return;
+        const setOpen = open => { panel.classList.toggle('is-open', open); launcher.setAttribute('aria-expanded', String(open)); launcher.setAttribute('aria-label', open ? 'Cerrar asistente virtual' : 'Abrir asistente virtual'); if (open) setTimeout(() => input.focus(), 200); };
+        launcher.addEventListener('click', () => setOpen(!panel.classList.contains('is-open')));
+        close.addEventListener('click', () => setOpen(false));
+        fresh.addEventListener('click', () => { clearChatReplies(); $('#chat-messages').innerHTML = ''; addChatMessage('¡Hola! Soy el asistente de Diseño JJ. Puedo ayudarte con packs, precios, temáticas y tu pedido.'); });
+        $$('#chat-suggested button').forEach(button => button.addEventListener('click', () => { if (chatBusy) return; const text = button.textContent.trim(); addChatMessage(text, 'user'); replyWithDelay(chatAnswer(text)); }));
+        form.addEventListener('submit', e => { e.preventDefault(); if (chatBusy) return; const text = input.value.trim(); if (!text) return; input.value = ''; addChatMessage(text, 'user'); replyWithDelay(chatAnswer(text)); });
+        setupTouchScroller($('#chat-suggested'));
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
+      }
+
+      function applyPackFilter(query) {
+        const term = String(query || '').trim().toLocaleLowerCase('es');
+        let visible = 0;
+        packs.forEach(p => {
+          const card = $('#' + p.id);
+          if (!card) return;
+          const haystack = [p.nombre, p.descripcion, p.unidades, ...p.caracteristicas].join(' ').toLocaleLowerCase('es');
+          const match = !term || haystack.includes(term);
+          card.hidden = !match;
+          if (match) visible++;
+        });
+        const count = $('#packCount'), empty = $('#packEmpty');
+        if (count) count.textContent = visible + (visible === 1 ? ' pack' : ' packs');
+        if (empty) empty.hidden = visible !== 0;
+      }
+
+      let galleryTimer = 0, galleryResumeTimer = 0, galleryIndex = 0, galleryCount = 0, galleryTrackIndex = 0, galleryVisibleCount = 3, galleryOffset = 0, galleryPointerActive = false;
+      function galleryVisible() {
+        return window.matchMedia('(max-width:599px)').matches ? 1 : window.matchMedia('(max-width:899px)').matches ? 2 : 3;
+      }
+      function galleryCard(g, i) {
+        return `<button class="gcard" type="button" data-action="zoomG" data-i="${i}" data-gallery-index="${i}" aria-label="Ampliar ${esc(g.titulo)}"><img src="${imgSrc(g.img)}" alt="${esc(g.titulo)}" loading="lazy" decoding="async" draggable="false"></button>`;
+      }
+      function updateGalleryDots() {
+        $$('#galleryDots .gallery-dot').forEach((dot, i) => {
+          const active = i === galleryIndex;
+          dot.classList.toggle('is-active', active);
+          dot.setAttribute('aria-selected', active);
+        });
+        $$('#rail .gcard').forEach(card => card.classList.toggle('is-main', +card.dataset.galleryIndex === galleryIndex));
+      }
+      function renderGallery(index) {
+        const rail = $('#rail'), dots = $('#galleryDots');
+        if (!rail || !dots) return;
+        galleryVisibleCount = galleryVisible();
+        galleryCount = CONFIG.galeria.length;
+        galleryIndex = galleryCount ? ((index || 0) + galleryCount) % galleryCount : 0;
+        galleryTrackIndex = galleryCount + galleryIndex;
+        const cards = [...CONFIG.galeria, ...CONFIG.galeria, ...CONFIG.galeria].map((g, i) => galleryCard(g, i % galleryCount)).join('');
+        rail.innerHTML = `<div class="gallery-track">${cards}</div>`;
+        dots.innerHTML = CONFIG.galeria.map((_, i) => `<button class="gallery-dot${i === galleryIndex ? ' is-active' : ''}" type="button" data-action="galleryDot" data-index="${i}" role="tab" aria-label="Mostrar imagen ${i + 1}" aria-selected="${i === galleryIndex}"></button>`).join('');
+        updateGalleryDots();
+        requestAnimationFrame(() => positionGallery(false));
+      }
+      function positionGallery(animate = true) {
+        const rail = $('#rail'), track = $('.gallery-track', rail);
+        if (!rail || !track) return;
+        const card = $('.gcard', track);
+        if (!card) return;
+        const gap = parseFloat(getComputedStyle(track).gap) || 20;
+        const width = card.getBoundingClientRect().width;
+        const offset = (rail.clientWidth - width) / 2 - galleryTrackIndex * (width + gap);
+        galleryOffset = offset;
+        if (!animate) {
+          track.style.transition = 'none';
+          track.style.transform = `translate3d(${offset}px, 0, 0)`;
+          requestAnimationFrame(() => { track.style.transition = ''; });
+        } else track.style.transform = `translate3d(${offset}px, 0, 0)`;
+      }
+      function stopGalleryAutoplay() {
+        clearTimeout(galleryTimer); clearTimeout(galleryResumeTimer);
+      }
+      function scheduleGalleryAutoplay(delay = 3500) {
+        stopGalleryAutoplay();
+        if (galleryPointerActive) return;
+        if (galleryCount < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        if (galleryTrackIndex >= galleryCount * 2) {
+          galleryTrackIndex = galleryCount;
+          positionGallery(false);
+        }
+        galleryTimer = setTimeout(() => {
+          moveGallery(galleryIndex + 1, false);
+          galleryResumeTimer = setTimeout(scheduleGalleryAutoplay, 3000);
+        }, delay);
+      }
+      function moveGallery(index, restart = true) {
+        if (!galleryCount) return;
+        const autoplay = !restart;
+        galleryIndex = (index + galleryCount) % galleryCount;
+        galleryTrackIndex = autoplay ? galleryTrackIndex + 1 : galleryCount + galleryIndex;
+        positionGallery(true);
+        updateGalleryDots();
+        if (restart) scheduleGalleryAutoplay();
+      }
+      function setupGalleryCarousel() {
+        const rail = $('#rail');
+        if (!rail) return;
+        renderGallery(0);
+        rail.addEventListener('mouseenter', stopGalleryAutoplay);
+        rail.addEventListener('mouseleave', () => scheduleGalleryAutoplay(4000));
+        rail.addEventListener('focusin', e => {
+          if (e.target.matches(':focus-visible')) stopGalleryAutoplay();
+          else scheduleGalleryAutoplay(4000);
+        });
+        rail.addEventListener('focusout', e => { if (!rail.contains(e.relatedTarget)) scheduleGalleryAutoplay(4000); });
+        let gesture = null, suppressClick = false;
+        const finishGesture = e => {
+          if (!gesture || (e.pointerId != null && e.pointerId !== gesture.pointerId)) return;
+          const delta = e.clientX - gesture.startX;
+          const dragged = Math.abs(delta) > 8;
+          const pointerId = gesture.pointerId;
+          gesture = null;
+          galleryPointerActive = false;
+          rail.classList.remove('is-dragging');
+          const track = $('.gallery-track', rail);
+          if (track) track.style.transition = '';
+          try { if (rail.hasPointerCapture?.(pointerId)) rail.releasePointerCapture(pointerId); } catch (err) { }
+          if (dragged) {
+            suppressClick = true;
+            setTimeout(() => { suppressClick = false; }, 450);
+            if (Math.abs(delta) > 42) moveGallery(galleryIndex + (delta < 0 ? 1 : -1));
+            else positionGallery(true);
+            scheduleGalleryAutoplay(4000);
+          } else {
+            positionGallery(true);
+            scheduleGalleryAutoplay(4000);
+          }
+        };
+        rail.addEventListener('pointerdown', e => {
+          if (!e.isPrimary || (e.pointerType === 'mouse' && e.button !== 0)) return;
+          const track = $('.gallery-track', rail);
+          if (!track) return;
+          stopGalleryAutoplay();
+          galleryPointerActive = true;
+          track.style.transition = 'none';
+          gesture = { pointerId: e.pointerId, pointerType: e.pointerType, startX: e.clientX };
+          rail.classList.add('is-dragging');
+          rail.setPointerCapture?.(e.pointerId);
+        });
+        rail.addEventListener('pointermove', e => {
+          if (!gesture || e.pointerId !== gesture.pointerId) return;
+          const track = $('.gallery-track', rail);
+          if (!track) return;
+          const delta = e.clientX - gesture.startX;
+          if (Math.abs(delta) > 8) track.style.transform = `translate3d(${galleryOffset + delta}px, 0, 0)`;
+        });
+        rail.addEventListener('pointerup', finishGesture);
+        rail.addEventListener('pointercancel', finishGesture);
+        rail.addEventListener('click', e => {
+          if (!suppressClick) return;
+          e.preventDefault();
+          e.stopPropagation();
+          suppressClick = false;
+        }, true);
+        let previousVisible = galleryVisibleCount, resizeTimer;
+        window.addEventListener('resize', () => {
+          clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(() => {
+            const nextVisible = galleryVisible();
+            if (nextVisible === previousVisible) return;
+            previousVisible = nextVisible;
+            renderGallery(galleryIndex);
+            scheduleGalleryAutoplay();
+          }, 180);
+        });
+        scheduleGalleryAutoplay();
+      }
 
       /* ---------- Render estático ---------- */
       function renderStatic() {
@@ -2665,7 +3562,9 @@
     </div>
   </article>`).join('');
 
-        $('#rail').innerHTML = CONFIG.galeria.map((g, i) => `<button class="gcard" type="button" data-action="zoomG" data-i="${i}"><img src="${imgSrc(g.img)}" alt="${esc(g.titulo)}" loading="lazy" decoding="async"><span>${esc(g.titulo)}</span></button>`).join('');
+        applyPackFilter($('#packSearch')?.value || '');
+
+        setupGalleryCarousel();
         const wa = waLink('Hola ' + CONFIG.marca + '! Vi el catálogo de grabado láser y quiero consultar por los packs.');
         $('#waGallery').href = wa; $('#waFoot').href = wa;
       }
@@ -2698,8 +3597,6 @@
         return `<li class="line" data-id="${id}">
     <img class="line__img" src="${imgSrc(p.imagen)}" alt="" style="object-position:${focusCss(p.enfoque)}">
     <div class="line__main"><b>${esc(p.nombre)}</b><span>${esc(p.unidades)}</span></div>
-    <div class="line__unit"><small>Precio unit.</small><span>${money(p.precio)}</span></div>
-    <div class="line__qty"><small>Cantidad</small>${stepper(id, q).replace('data-qty="' + id + '"', 'data-lqty="' + id + '"')}</div>
     <div class="line__sub"><small>Subtotal</small><b data-lsub="${id}">${money(p.precio * q)}</b></div>
     <button class="line__rm" type="button" data-action="remove" data-id="${id}" aria-label="Quitar ${esc(p.nombre)}">×</button>
   </li>`;
@@ -2712,8 +3609,6 @@
         }
         cur.forEach(id => {
           const li = $(`.line[data-id=${id}]`, list); if (!li) return;
-          const inp = $('[data-lqty]', li); if (document.activeElement !== inp) inp.value = state.sel[id];
-          $('[data-action=dec]', li).disabled = state.sel[id] <= 1;
           $('[data-lsub]', li).textContent = money(byId[id].precio * state.sel[id]);
         });
       }
@@ -2722,16 +3617,12 @@
       function updateBar() { $('#mbar').classList.toggle('show', totals().units > 0 && !pedidoVisible) }
 
       /* ---------- Acciones ---------- */
-      function setQty(id, q) {
-        q = parseInt(q, 10); if (!isFinite(q) || q < 1) q = 1; if (q > MAXQ) q = MAXQ;
-        state.sel[id] = q; sync();
-      }
       function toggle(id) {
         if (state.sel[id]) { delete state.sel[id]; toast('Quitaste ' + byId[id].nombre + ' del pedido'); }
         else { state.sel[id] = 1; toast('✓ ' + byId[id].nombre + ' agregado a tu pedido'); }
         sync();
       }
-      function goOrder() { $('#pedido').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }) }
+      function goOrder() { setMenu(false); $('#pedido').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }) }
 
       /* ---------- Imágenes para el PDF ---------- */
       const loadImg = src => new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = src });
@@ -2863,9 +3754,8 @@
         const b = e.target.closest('[data-action]'); if (!b) return;
         const id = b.dataset.id, a = b.dataset.action;
         switch (a) {
+          case 'menu': setMenu(!$('#mainNav').classList.contains('is-open')); break;
           case 'toggle': toggle(id); break;
-          case 'inc': setQty(id, (state.sel[id] || 1) + 1); break;
-          case 'dec': setQty(id, (state.sel[id] || 1) - 1); break;
           case 'remove': delete state.sel[id]; sync(); toast('Pack quitado del pedido'); break;
           case 'zoom': {
             const p = byId[id];
@@ -2880,6 +3770,7 @@
             showLb(imgSrc(g.img), g.titulo, `<a class="btn btn--wa" target="_blank" rel="noopener" href="${hasLink() ? CONFIG.whatsappLink : 'https://wa.me/' + vendorNum() + '?text=' + t}">Consultar este pack</a>`);
             break;
           }
+          case 'galleryDot': moveGallery(+b.dataset.index); break;
           case 'closeLb': $('#dlgLb').close(); break;
           case 'closeOk': $('#dlgOk').close(); break;
           case 'gotoOrder': goOrder(); break;
@@ -2891,17 +3782,7 @@
           case 'newOrder': newOrder(); break;
         }
       });
-      document.addEventListener('change', e => {
-        const q = e.target.matches('[data-qty],[data-lqty]');
-        if (q) { const id = e.target.dataset.qty || e.target.dataset.lqty; setQty(id, e.target.value); e.target.value = state.sel[id]; }
-      });
-      document.addEventListener('input', e => {
-        if (e.target.matches('[data-qty],[data-lqty]')) {
-          e.target.value = e.target.value.replace(/\D/g, '').slice(0, 3);
-          const v = parseInt(e.target.value, 10); const id = e.target.dataset.qty || e.target.dataset.lqty;
-          if (v >= 1) { state.sel[id] = v; sync(); }
-        }
-      });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
       $('#f-name').addEventListener('input', e => { state.name = e.target.value; fieldError('fld-name', false); store.set({ sel: state.sel, name: state.name, phone: state.phone, notes: state.notes }) });
       $('#f-phone').addEventListener('input', e => { state.phone = e.target.value; fieldError('fld-phone', false); store.set({ sel: state.sel, name: state.name, phone: state.phone, notes: state.notes }) });
       $('#f-notes').addEventListener('input', e => { state.notes = e.target.value; store.set({ sel: state.sel, name: state.name, phone: state.phone, notes: state.notes }) });
@@ -2910,9 +3791,12 @@
       /* ---------- Inicio ---------- */
       function init() {
         renderStatic();
+        initChat();
+        $('#packSearch').addEventListener('input', e => applyPackFilter(e.target.value));
+        $$('#mainNav a').forEach(a => a.addEventListener('click', () => setMenu(false)));
         const saved = store.get();
         if (saved) {
-          Object.keys(saved.sel || {}).forEach(id => { if (byId[id]) { const q = parseInt(saved.sel[id], 10); if (q >= 1) state.sel[id] = Math.min(q, MAXQ) } });
+          Object.keys(saved.sel || {}).forEach(id => { if (byId[id] && parseInt(saved.sel[id], 10) >= 1) state.sel[id] = 1 });
           state.name = saved.name || ''; state.phone = saved.phone || ''; state.notes = saved.notes || '';
           $('#f-name').value = state.name; $('#f-phone').value = state.phone; $('#f-notes').value = state.notes;
         }
@@ -2951,7 +3835,14 @@
       "g_anime": "assets/catalogo/imagen-12.webp",
       "g_pesca": "assets/catalogo/imagen-14.webp",
       "g_clubes1": "assets/catalogo/pack-clubes-1.webp",
-      "g_clubes5": "assets/catalogo/pack-clubes-5.webp"
+      "g_clubes5": "assets/catalogo/pack-clubes-5.webp",
+      "g_olimpia": "assets/catalogo/pack-olimpia-campeon.png",
+      "trabajo_anime": "assets/catalogo/galeria-anime-goku.jpeg",
+      "trabajo_olimpia_pareja": "assets/catalogo/galeria-olimpia-pareja.jpeg",
+      "trabajo_olimpia_grande": "assets/catalogo/galeria-olimpia-grande.jpeg",
+      "trabajo_olimpia_estante": "assets/catalogo/galeria-olimpia-estante.jpeg",
+      "trabajo_cerro": "assets/catalogo/galeria-cerro-porteno.jpeg",
+      "trabajo_clubes": "assets/catalogo/galeria-clubes-paraguayos.jpeg"
     };
   </script>
 
